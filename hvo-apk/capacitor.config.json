@@ -1,0 +1,6 @@
+{
+  "appId": "com.handover.conote",
+  "appName": "Handover Conote",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

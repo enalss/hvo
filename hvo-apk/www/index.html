@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Handover Conote</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d5fd1">
+<link rel="stylesheet" href="icons/bootstrap-icons.min.css">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--text:#1b2330;--muted:#6b7686;--line:#e2e6ee;--blue:#1d5fd1;--side:#111418;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:13px system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+.nav{position:fixed;top:0;left:0;right:0;height:44px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:20}
+.nav b{font-size:15px}.r{display:flex;align-items:center;gap:10px;position:relative}
+.nav button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:6px;padding:5px 9px;cursor:pointer;font-size:15px}
+#burger{display:none;margin-right:8px}
+.dd{display:none;position:absolute;right:0;top:36px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px;min-width:150px;box-shadow:0 8px 24px rgba(0,0,0,.2);overflow:hidden}
+.dd.open{display:block}.dd a{display:block;padding:10px 14px;cursor:pointer}.dd a:hover{background:var(--bg)}.dd a.out{color:#d33}
+.side{position:fixed;top:44px;left:0;bottom:0;width:220px;background:var(--side);padding:12px 8px;z-index:10}
+.side a{display:block;padding:10px 12px;color:#c9d0db;border-radius:6px;cursor:pointer;margin-bottom:4px}.side a i{margin-right:9px;font-size:15px;vertical-align:-1px}.side a:hover{background:#1e242c}.side a.on{background:var(--blue);color:#fff}
+main{margin:44px 0 0 220px;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;max-width:480px}.card.w{max-width:none}
+h2{margin:0 0 10px;font-size:16px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+input,select{width:100%;padding:5px 8px;border:1px solid #cfd6e0;border-radius:5px;background:#fff;color:var(--text);font:inherit}
+input[readonly]{background:var(--bg)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:5px 11px;cursor:pointer;margin-top:8px;font:inherit;font-size:12px}.btn.g{background:#6b7686}.btn.sm{padding:3px 8px;margin:0}
+.hd{display:grid;grid-template-columns:130px 8px 200px;gap:4px 6px;align-items:center;margin:8px 0;font-size:12px}
+.tw{overflow-x:auto}table{border-collapse:collapse;border:1px solid #8fb3a0}
+th,td{padding:4px 8px;background:#d1e7dd;color:#000;border:1px solid #8fb3a0;text-align:left;white-space:nowrap}
+th{text-align:center;font-weight:700;font-size:12px}tr:nth-child(even) td{background:#c7dbd2}
+.xt{min-width:300px}.xt td:first-child{text-align:center;width:50px}.xr{min-width:420px}.xr td,.xr td:first-child{width:210px;text-align:center}
+.tag{padding:2px 8px;border-radius:10px;font-size:12px;background:#d9f5e1;color:#13703a}
+.ok{color:#13703a}.er{color:#d33}
+#login{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center}
+#login .card{width:min(340px,92vw)}
+#toast{position:fixed;bottom:14px;right:14px;color:#fff;padding:8px 14px;border-radius:6px;display:none;z-index:60}
+#loading{position:fixed;inset:0;background:rgba(255,255,255,.35);display:none;align-items:center;justify-content:center;z-index:100;pointer-events:none}#loading.on{display:flex}.sp{width:44px;height:44px;border:5px solid #cfd6e0;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:720px){#burger{display:inline-block}.side{transform:translateX(-100%)}.side.open{transform:none}main{margin-left:0}}
+
+/* ===== versi mobile / APK ===== */
+html{-webkit-text-size-adjust:100%}*{-webkit-tap-highlight-color:transparent}
+body{font-size:14px;overscroll-behavior-y:none}
+.nav{height:calc(48px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.side{top:auto;left:0;right:0;bottom:0;width:auto;height:calc(60px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);display:flex;background:#fff;border-top:1px solid var(--line);transform:none!important;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+.side a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:6px 2px;border-radius:0;color:var(--muted);font-size:11px;line-height:1.2;text-align:center}
+.side a i{margin:0 0 2px;font-size:22px;vertical-align:0}
+.side a:hover{background:none}.side a.on{background:none;color:var(--blue);font-weight:600}
+main{margin:calc(48px + env(safe-area-inset-top)) 0 0;padding:12px 12px calc(76px + env(safe-area-inset-bottom))}
+.card,.card.w{max-width:none}
+input,select{font-size:16px;padding:9px 10px}
+.btn{padding:9px 14px;font-size:13px}.btn.sm{padding:7px 10px;font-size:12px}
+.hd{grid-template-columns:108px 8px minmax(0,1fr)}
+input.cn{max-width:none!important}
+#ckq{max-width:calc(100% - 80px)!important}
+.nav button{padding:6px 11px}
+#toast{bottom:calc(72px + env(safe-area-inset-bottom));left:12px;right:12px;text-align:center}
+</style>
+</head>
+<body>
+<div id="login"><div class="card"><h2>Login</h2>
+  <label>Nama user</label><input id="lu" autocomplete="username">
+  <label style="margin-top:8px">Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+  <div id="le" class="er" style="margin-top:6px"></div>
+  <button class="btn" style="width:100%" onclick="login()">Masuk</button></div></div>
+<div id="loading"><div class="sp"></div></div>
+<div id="toast"></div>
+
+<div class="nav">
+  <div><b>Handover Conote Cabang</b></div>
+  <div class="r"><span id="uname"></span>
+    <button onclick="$('dd').classList.toggle('open')" title="Setting">⚙</button>
+    <div class="dd" id="dd"><a onclick="$('dd').classList.remove('open');go('prof')">Profile</a><a class="out" onclick="logout()">Log out</a></div>
+  </div>
+</div>
+
+<nav class="side" id="side">
+  <a class="on" data-p="input" onclick="go('input')"><i class="bi bi-box-arrow-in-left"></i><span>Input HVO</span></a>
+  <a data-p="recv" onclick="go('recv')"><i class="bi bi-box-arrow-in-right"></i><span>Receiving</span></a>
+  <a data-p="cek" onclick="go('cek')"><i class="bi bi-search"></i><span>Cek</span></a>
+  <a id="mu" data-p="user" onclick="go('user')" style="display:none"><i class="bi bi-person-badge-fill"></i><span>User</span></a>
+  <a data-p="prof" onclick="go('prof')"><i class="bi bi-person-circle"></i><span>Profil</span></a>
+</nav>
+<main id="main"></main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
+const SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}return null};
+try{localStorage.removeItem("hct")}catch(e){}
+const SB_URL="https://jguoooytljwohmgqojit.supabase.co",SB_KEY="sb_publishable_JhSLjkXONiucWvFYGqxRCw_MmYTTHv-";
+let tok=SS("hct")||"",me=null,data=[],synced={},page="input",ver=0,dr={},ck="";
+let rv={no:"",rcv:"",msg:"",info:"",cf:0};
+const p2=x=>String(x).padStart(2,"0");
+const nowFmt=()=>{const n=new Date();return p2(n.getDate())+"-"+p2(n.getMonth()+1)+"-"+n.getFullYear()+" "+p2(n.getHours())+":"+p2(n.getMinutes())};
+function toast(s,err){const t=$("toast");t.textContent=s;t.style.background=err?"#d33":"#13703a";t.style.display=s?"block":"none";if(s&&!err)setTimeout(()=>{if(t.textContent===s)t.style.display="none"},1500)}
+
+/* ===== database (Supabase) ===== */
+let busy=0,ldT=null;
+function setLoad(on){busy+=on?1:-1;if(busy>0){if(!ldT)ldT=setTimeout(()=>$("loading").classList.add("on"),150)}else{busy=0;clearTimeout(ldT);ldT=null;$("loading").classList.remove("on")}}
+async function api(a,p){
+  p=p||{};
+  if(SB_URL.indexOf("PASTE")>=0||SB_KEY.indexOf("PASTE")>=0)throw new Error("SB_URL dan SB_KEY di file HTML belum diisi");
+  const t=tok,M={login:["hc_login",{p_user:p.u,p_pass:p.h}],me:["hc_me",{p_token:t}],logout:["hc_logout",{p_token:t}],get:["hc_get",{p_token:t}],save:["hc_save",{p_token:t,p_rows:p.rows}],users:["hc_users",{p_token:t}],adduser:["hc_adduser",{p_token:t,p_n:p.n,p_cb:p.cb,p_pass:p.h}],setpw:["hc_setpw",{p_token:t,p_n:p.u,p_pass:p.h}],chpw:["hc_chpw",{p_token:t,p_old:p.o,p_new:p.h}]}[a];
+  let r,j;setLoad(1);
+  try{r=await fetch(SB_URL+"/rest/v1/rpc/"+M[0],{method:"POST",headers:Object.assign({apikey:SB_KEY,"Content-Type":"application/json"},SB_KEY.indexOf("eyJ")===0?{Authorization:"Bearer "+SB_KEY}:{}),body:JSON.stringify(M[1])});j=await r.json()}catch(e){throw new Error("Tidak bisa terhubung ke database. Cek internet dan SB_URL")}finally{setLoad(0)}
+  if(!r.ok){const m=(j&&j.message)||"";if(m.indexOf("AUTH")>=0){if(me){me=null;tok="";SS("hct","");wipe();showLogin("Sesi habis, silakan login lagi")}throw new Error("Sesi habis")}throw new Error(m||"Terjadi kesalahan")}
+  if(j&&j.err)throw new Error(j.err);
+  return a==="get"?{rows:j}:a==="users"?{users:j}:a==="me"?{user:j}:j}
+async function hp(p){return p} // password dikirim lewat HTTPS dan di-hash (bcrypt) di server
+function wipe(){ck="";dr0();rv={no:"",rcv:"",msg:"",info:"",cf:0};setData([]);$("main").innerHTML="";$("uname").textContent="";$("mu").style.display="none";$("lu").value="";$("lp").value=""}
+function setData(rows){data=rows;synced={};rows.forEach(r=>synced[r.no]=JSON.stringify(r))}
+async function pull(){setData((await api("get")).rows)}
+async function refresh(){const v=ver;try{const j=await api("get");if(v!==ver)return false;setData(j.rows);return true}catch(e){return false}}
+async function save(){
+  ver++;const ch=data.filter(r=>JSON.stringify(r)!==synced[r.no]);if(!ch.length)return;
+  toast("Menyimpan...");
+  try{await api("save",{rows:ch});ch.forEach(r=>synced[r.no]=JSON.stringify(r));toast("Tersimpan")}catch(e){toast("Gagal menyimpan: "+e.message,1)}}
+
+/* ===== login ===== */
+function showLogin(m){$("login").style.display="flex";$("le").textContent=m||""}
+async function login(){
+  const n=$("lu").value.trim(),p=$("lp").value,er=$("le");er.textContent="";
+  if(!n||!p){er.textContent="Nama user dan password wajib diisi";return}
+  try{const j=await api("login",{u:n,h:await hp(p)});tok=j.token;SS("hct",tok);me=j.user;$("lp").value="";await boot()}catch(e){er.textContent=e.message}}
+async function logout(){$("dd").classList.remove("open");try{await api("logout")}catch(e){}tok="";SS("hct","");me=null;wipe();showLogin()}
+async function boot(){
+  $("login").style.display="none";$("uname").textContent=me.u+" · "+me.cb;$("mu").style.display=me.role==="admin"?"flex":"none";
+  dr0();ck="";rv={no:"",rcv:"",msg:"",info:"",cf:0};
+  try{await pull()}catch(e){toast(e.message,1)}
+  go("input")}
+
+/* ===== navigasi ===== */
+function go(p){
+  if(p==="user"&&(!me||me.role!=="admin"))p="input";
+  ck="";page=p;document.querySelectorAll(".side a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));$("side").classList.remove("open");render();
+  if(p==="recv"||p==="cek")refresh().then(ok=>{if(ok&&page===p)render()})}
+function render(){if(!me)return;({input:renderInput,recv:renderRecv,cek:renderCek,user:renderUser,prof:renderProf})[page]($("main"))}
+function focusRow(){setTimeout(()=>{const c=[...document.querySelectorAll(".cn")],x=c.find(i=>!i.value)||c[0];x&&x.focus()},0)}
+const nextNo=(pf,get)=>{let m=0;data.forEach(r=>get(r).forEach(x=>{const q=new RegExp("^"+pf+"(\\d{6})$").exec(x);if(q)m=Math.max(m,+q[1])}));return pf+String(m+1).padStart(6,"0")};
+const nextHvo=()=>nextNo("HVO",r=>[r.no]);
+const nextRcvNo=()=>nextNo("RCV",r=>(r.rcvs||[]).map(v=>v.no));
+const gotOf=r=>[].concat(...(r.rcvs||[]).map(v=>v.cn));
+function dr0(){dr={hvo:"",tgl:"",cb:"",usr:"",rows:[],cf:0,view:0,msg:""}}
+
+/* ===== menu 1: input handover ===== */
+function renderInput(m){
+  m.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Input Handover Conote</h2><span><button class="btn sm" onclick="f8()">Isi Otomatis</button> <button class="btn sm g" onclick="clr()">Kosongkan</button> <button class="btn sm g" onclick="lookup()">Lihat HVO</button></span></div>
+  <div class="hd"><span>NO HVO</span><span>:</span><input value="${esc(dr.hvo)}" oninput="dr.hvo=this.value">
+  <span>TGL</span><span>:</span><input placeholder="DD-MM-YYYY HH:MM" value="${esc(dr.tgl)}" oninput="dr.tgl=this.value">
+  <span>NAMA CABANG</span><span>:</span><input value="${esc(dr.cb)}" ${me.role==="admin"?"":"readonly"} oninput="dr.cb=this.value">
+  <span>USER</span><span>:</span><input value="${esc(dr.usr)}" readonly>
+  <span>TOTAL CONOTE</span><span>:</span><b>${dr.rows.length}</b></div>
+  ${dr.msg?`<div class="er" style="margin-top:6px">${esc(dr.msg)}</div>`:""}${dr.view?`<div class="ok" style="margin-top:6px">Detail HVO yang sudah di-Approve (hanya lihat). Tekan Kosongkan untuk form baru.</div>`:""}
+  <div style="margin:8px 0;${dr.view?"display:none":""}"><label>INPUT / SCAN CONOTE</label><input class="cn" autocomplete="off" placeholder="Scan atau ketik conote, lalu Enter" onkeydown="sk(event)" style="max-width:300px"></div>
+  ${dr.view?"":dr.cf?`<div class="er" style="margin-top:8px">Setelah di-Approve, data tidak bisa dihapus lagi. Lanjut?</div><button class="btn" onclick="saveH()">Ya, Approve</button> <button class="btn g" onclick="dr.cf=0;render()">Batal</button>`:`<button class="btn" onclick="ask()">Approve</button>`}</div>
+  <div class="card w"><h2>Detail Conote yang Sudah di-Scan</h2><div class="tw"><table class="xt"><tr><th>NO</th><th>CONOTE</th><th></th></tr>${dr.rows.map((v,i)=>`<tr><td>${i+1}</td><td>${esc(v)}</td><td>${dr.view?"":`<button class="btn sm" style="background:#d33" onclick="del(${i})">Hapus</button>`}</td></tr>`).join("")||'<tr><td colspan="3" style="color:#666">Belum ada conote yang di-scan</td></tr>'}</table></div></div>`}
+async function f8(){
+  if(dr.view)return;if(page!=="input")go("input");
+  if(!dr.hvo){await refresh();dr.hvo=nextHvo()}
+  dr.tgl=nowFmt();dr.cb=dr.cb||me.cb;dr.usr=me.u;render();focusRow()}
+function clr(){
+  if(page==="recv"){rv={no:"",rcv:"",msg:"",info:"",cf:0};render();return}
+  dr0();if(page!=="input")go("input");else render();focusRow()}
+function lookup(){
+  const n=dr.hvo.trim().toLowerCase(),r=n&&data.find(x=>x.no.toLowerCase()===n);
+  if(!r){dr.msg=n?"No HVO "+dr.hvo+" tidak ditemukan":"Isi No HVO dulu, lalu tekan Lihat HVO";dr.view=0;go("input");return}
+  Object.assign(dr,{hvo:r.no,tgl:r.tg,cb:r.cb,usr:r.by,rows:(r.cn||[]).slice(),cf:0,view:1,msg:""});go("input")}
+function ask(){if(dr.view)return;if(!dr.hvo||!dr.rows.length){f8();return}dr.cf=1;render()}
+async function sk(e){
+  if(e.key!=="Enter")return;e.preventDefault();if(dr.view)return;
+  const v=e.target.value.trim();if(!v)return;
+  if(dr.rows.includes(v)){e.target.value="";e.target.placeholder="Conote "+v+" sudah di-scan";return}
+  const ex=data.find(r=>(r.cn||[]).includes(v));
+  if(ex){e.target.value="";e.target.placeholder="Conote "+v+" sudah ada di "+ex.no;return}
+  if(!dr.hvo)await f8();
+  dr.rows.push(v);render();focusRow()}
+function del(i){if(dr.view)return;dr.rows.splice(i,1);render();focusRow()}
+async function saveH(){
+  if(dr.view)return;if(!dr.hvo||!dr.rows.length){f8();return}
+  await refresh();if(data.some(r=>r.no===dr.hvo))dr.hvo=nextHvo();
+  data.unshift({no:dr.hvo,tg:dr.tgl||nowFmt(),cb:dr.cb||me.cb,kl:dr.rows.length,cn:dr.rows.slice(),by:me.u,st:"",rcvs:[]});
+  dr0();render();focusRow();await save()}
+
+/* ===== menu 2: receiving ===== */
+async function rcvScan(e){
+  if(e.key!=="Enter")return;e.preventDefault();
+  const v=e.target.value.trim();if(!v)return;rv.info="";rv.cf=0;
+  let r=data.find(x=>(x.cn||[]).includes(v));
+  if(!r){await refresh();r=data.find(x=>(x.cn||[]).includes(v))}
+  if(!r){rv.msg="Conote "+v+" tidak ditemukan di HVO manapun";render();return}
+  r.rcvs=r.rcvs||[];const prev=r.rcvs.find(x=>x.cn.includes(v));
+  if(prev){rv.no=r.no;rv.rcv=prev.no;rv.msg="Conote "+v+" sudah diterima di "+prev.no;render();return}
+  let c=r.rcvs.find(x=>!x.ok);
+  if(!c){c={no:nextRcvNo(),tg:nowFmt(),by:me.u,cn:[],ok:false};r.rcvs.push(c)}
+  c.cn.push(v);rv.no=r.no;rv.rcv=c.no;rv.msg="";render();save()}
+function rcvAsk(){rv.cf=1;render()}
+function rcvOk(){
+  const r=data.find(x=>x.no===rv.no),c=r&&r.rcvs.find(x=>x.no===rv.rcv);
+  if(!c||c.ok||!c.cn.length)return;
+  c.ok=true;const left=(r.cn||[]).length-gotOf(r).length;if(left<=0)r.st=me.u;
+  rv.cf=0;rv.info=c.no+" sudah di-Approve. "+(left>0?"Sisa "+left+" conote belum diterima, scan conote sisa untuk nomor RCV berikutnya.":"Semua conote HVO sudah diterima.");
+  render();save()}
+function renderRecv(m){
+  const r=rv.no&&data.find(x=>x.no===rv.no),c=r&&(r.rcvs||[]).find(x=>x.no===rv.rcv),all=r?r.cn||[]:[],got=r?gotOf(r):[],rest=all.filter(x=>!got.includes(x)),cur=c?c.cn:[],n=Math.max(cur.length,rest.length),h=(a,b)=>`<span>${a}</span><span>:</span><span>${b}</span>`;
+  let rows="";for(let k=0;k<n;k++)rows+=`<tr><td>${cur[k]?esc(cur[k]):""}</td><td>${rest[k]?esc(rest[k]):""}</td></tr>`;
+  const btn=!c||c.ok||!c.cn.length?"":rv.cf?`<div class="er" style="margin-top:8px">Setelah di-Approve, RCV ini tidak bisa diubah lagi. Lanjut?</div><button class="btn" onclick="rcvOk()">Ya, Approve</button> <button class="btn g" onclick="rv.cf=0;render()">Batal</button>`:`<button class="btn" onclick="rcvAsk()">Approve</button>`;
+  m.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Receiving Conote ${c&&c.ok?'<span class="tag">Approved</span>':""}</h2><button class="btn sm g" onclick="clr()">Form Baru</button></div>
+  <div class="hd">${h("NO HVO",r?esc(r.no):"")}${h("NO RCV",c?esc(c.no):"")}${h("CABANG ASAL",r?esc(r.cb):"")}${h("TGL RCV",c?esc(c.tg):"")}${h("USER RCV",c?esc(c.by):"")}${h("JUMLAH",c?cur.length+" dari "+all.length+" conote HVO":"")}</div>
+  ${rv.msg?`<div class="er" style="margin-bottom:6px">${esc(rv.msg)}</div>`:""}${rv.info?`<div class="ok" style="margin-bottom:6px">${esc(rv.info)}</div>`:""}<label>INPUT / SCAN CONOTE</label><input id="rsq" class="cn" autocomplete="off" placeholder="Scan conote yang diterima, lalu Enter" onkeydown="rcvScan(event)" style="max-width:300px">${btn?`<div style="margin-top:14px">${btn}</div>`:""}</div>
+  <div class="card w"><div class="tw"><table class="xt xr"><tr><th>CONOTE DITERIMA</th><th>DETAIL JUMLAH CONOTE HVO</th></tr>${rows||'<tr><td></td><td></td></tr>'}</table></div></div>`;
+  setTimeout(()=>{const x=$("rsq");x&&x.focus()},0)}
+
+/* ===== menu 3: cek ===== */
+function renderCek(m){
+  const q=ck.trim().toLowerCase(),rows=[];
+  if(q)data.forEach(r=>{const hv=r.no.toLowerCase().includes(q);(r.cn||[]).forEach(c=>{if(hv||c.toLowerCase().includes(q))rows.push({c,r})})});
+  m.innerHTML=`<div class="card"><h2>Cek Nomor HVO Conote</h2><label>Nomor HVO atau nomor conote</label><input id="ckq" autocomplete="off" value="${esc(ck)}" placeholder="Ketik atau scan, lalu Enter" onkeydown="if(event.key==='Enter'){ck=this.value;render()}" style="max-width:300px"><button class="btn" style="margin:0 0 0 10px;vertical-align:middle" onclick="ck=$('ckq').value;render()">Cek</button></div>${q?`<div class="card w"><div class="tw"><table class="xt"><tr><th>NO</th><th>NO CONOTE</th><th>NO HVO</th><th>TANGGAL &amp; JAM</th><th>USER</th><th>STATUS RECEIVING</th><th>NO RCV</th><th>TGL RCV</th><th>USER RCV</th></tr>${rows.map((x,i)=>{const v=(x.r.rcvs||[]).find(y=>y.cn.includes(x.c));return `<tr><td>${i+1}</td><td>${esc(x.c)}</td><td>${esc(x.r.no)}</td><td>${esc(x.r.tg)}</td><td>${esc(x.r.by)}</td><td>${v?(v.ok?'<span class="tag">Sudah diterima</span>':'<span class="tag" style="background:#fff3cd;color:#8a6d00">Proses receiving</span>'):'<span class="tag" style="background:#f8d7da;color:#842029">Belum diterima</span>'}</td><td>${v?esc(v.no):""}</td><td>${v?esc(v.tg):""}</td><td>${v?esc(v.by):""}</td></tr>`}).join("")||`<tr><td colspan="9" class="er">Nomor "${esc(ck)}" tidak ditemukan</td></tr>`}</table></div></div>`:""}`;
+  setTimeout(()=>{const x=$("ckq");if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}},0)}
+
+/* ===== menu 4: kelola user (khusus admin) ===== */
+function msgU(id,c,s){const e=$(id);if(e){e.className=c;e.textContent=s}}
+async function renderUser(m){
+  m.innerHTML='<div class="card">Memuat data user...</div>';
+  let us=[];try{us=(await api("users")).users}catch(e){m.innerHTML=`<div class="card er">${esc(e.message)}</div>`;return}
+  if(page!=="user")return;
+  m.innerHTML=`<div class="card"><h2>Tambah User</h2><div class="hd"><span>NAMA USER</span><span>:</span><input id="un" autocomplete="off"><span>NAMA CABANG</span><span>:</span><input id="ucb2" autocomplete="off"><span>PASSWORD</span><span>:</span><input id="up" type="password" autocomplete="new-password"></div><button class="btn" onclick="addUser()">Simpan User</button><div id="um1" style="margin-top:8px"></div></div>
+  <div class="card"><h2>Ganti Password</h2><div class="hd"><span>NAMA USER</span><span>:</span><select id="cu"><option value="">- pilih user -</option>${us.map(u=>`<option>${esc(u.n)}</option>`).join("")}</select><span>PASSWORD BARU</span><span>:</span><input id="np" type="password" autocomplete="new-password"><span>ULANGI PASSWORD</span><span>:</span><input id="np2" type="password" autocomplete="new-password"></div><button class="btn" onclick="setPw()">Ganti Password</button><div id="um2" style="margin-top:8px"></div></div>
+  <div class="card w"><h2>Daftar User</h2><div class="tw"><table class="xt"><tr><th>NO</th><th>NAMA USER</th><th>NAMA CABANG</th><th>HAK AKSES</th><th>PASSWORD</th></tr>${us.map((u,i)=>`<tr><td>${i+1}</td><td>${esc(u.n)}</td><td>${esc(u.cb)}</td><td>${u.role==="admin"?"Admin":"User"}</td><td>••••••</td></tr>`).join("")}</table></div></div>`}
+async function addUser(){
+  const g=i=>$(i).value,n=g("un").trim(),cb=g("ucb2").trim(),p=g("up");
+  if(!n||!cb||!p)return msgU("um1","er","Nama user, nama cabang, dan password wajib diisi");
+  if(p.length<6)return msgU("um1","er","Password minimal 6 karakter");
+  try{await api("adduser",{n,cb,h:await hp(p)});await renderUser($("main"));msgU("um1","ok","User "+n+" berhasil dibuat")}catch(e){msgU("um1","er",e.message)}}
+async function setPw(){
+  const g=i=>$(i).value,n=g("cu"),p=g("np"),p2_=g("np2");
+  if(!n)return msgU("um2","er","Pilih user dulu");
+  if(p.length<6)return msgU("um2","er","Password baru minimal 6 karakter");
+  if(p!==p2_)return msgU("um2","er","Ulangi password tidak sama");
+  try{await api("setpw",{u:n,h:await hp(p)});await renderUser($("main"));msgU("um2","ok","Password "+n+" berhasil diganti")}catch(e){msgU("um2","er",e.message)}}
+
+/* ===== profile ===== */
+function renderProf(m){
+  m.innerHTML=`<div class="card"><h2>Profile</h2><div class="hd"><span>NAMA USER</span><span>:</span><b>${esc(me.u)}</b><span>NAMA CABANG</span><span>:</span><b>${esc(me.cb)}</b><span>HAK AKSES</span><span>:</span><b>${me.role==="admin"?"Admin":"User"}</b></div></div>
+  <div class="card"><h2>Ganti Password</h2><div class="hd"><span>PASSWORD LAMA</span><span>:</span><input id="po" type="password" autocomplete="current-password"><span>PASSWORD BARU</span><span>:</span><input id="pn" type="password" autocomplete="new-password"><span>ULANGI PASSWORD</span><span>:</span><input id="pn2" type="password" autocomplete="new-password"></div><button class="btn" onclick="chPw()">Ganti Password</button><div id="um3" style="margin-top:8px"></div></div>`}
+async function chPw(){
+  const o=$("po").value,p=$("pn").value,p2_=$("pn2").value;
+  if(!o)return msgU("um3","er","Isi password lama");
+  if(p.length<6)return msgU("um3","er","Password baru minimal 6 karakter");
+  if(p!==p2_)return msgU("um3","er","Ulangi password tidak sama");
+  try{await api("chpw",{o:await hp(o),h:await hp(p)});renderProf($("main"));msgU("um3","ok","Password berhasil diganti")}catch(e){msgU("um3","er",e.message)}}
+
+/* ===== shortcut dan awal ===== */
+document.addEventListener("keydown",e=>{if(!me)return;if(e.key==="F8"){e.preventDefault();f8()}if(e.key==="F11"){e.preventDefault();e.ctrlKey?lookup():clr()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".r"))$("dd").classList.remove("open")});
+(async()=>{if(tok){try{me=(await api("me")).user;await boot();return}catch(e){me=null}}showLogin()})();
+</script>
+</body>
+</html>
